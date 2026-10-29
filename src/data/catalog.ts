@@ -97,6 +97,8 @@ const catalogProjectSectionSchema = z.object({
   videoGroups: z.array(z.object({
     id: z.string().regex(/^[a-z0-9-]+$/),
     title: localizedCopySchema,
+    // `wide` gives a single feature-length film the full content width.
+    layout: z.enum(['filmstrip', 'wide']).default('filmstrip'),
     videos: z.array(catalogVideoSchema).min(1),
   }).strict()).min(1).optional(),
   presentation: z.literal('projects'),
@@ -138,6 +140,30 @@ const skillProjectSectionSchema = z.object({
   coverAlt: localizedCopySchema,
   repositoryUrl: z.url(),
   presentation: z.literal('skill-project'),
+}).strict()
+
+const skillFlowSchema = z.object({
+  entry: z.string().regex(/^[a-z0-9-]+$/),
+  stages: z.array(z.object({
+    title: localizedCopySchema,
+    hint: localizedCopySchema,
+  }).strict()).min(2),
+  // 1-based stage numbers: the return line runs from `loopFrom` back to `loopTo`.
+  loopFrom: z.number().int().positive(),
+  loopTo: z.number().int().positive(),
+  loop: localizedCopySchema,
+}).strict().refine((flow) => flow.loopTo < flow.loopFrom && flow.loopFrom <= flow.stages.length, 'The flow loop must run back to an earlier stage.')
+
+const skillDemoSectionSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  label: z.string().min(1),
+  title: localizedCopySchema,
+  tag: localizedCopySchema,
+  description: localizedCopySchema,
+  video: catalogVideoSchema,
+  flow: skillFlowSchema,
+  repositoryUrl: z.url().optional(),
+  presentation: z.literal('skill-demo'),
 }).strict()
 
 const skillTypeSectionSchema = z.object({
@@ -197,7 +223,7 @@ const resourceLinkSectionSchema = z.object({
   }).strict()),
 }).strict()
 
-const catalogSectionSchema = z.union([catalogListSectionSchema, catalogProjectSectionSchema, skillGallerySectionSchema, skillProjectSectionSchema, skillTypeSectionSchema, learningPathSectionSchema, resourceLinkSectionSchema])
+const catalogSectionSchema = z.union([catalogListSectionSchema, catalogProjectSectionSchema, skillGallerySectionSchema, skillProjectSectionSchema, skillDemoSectionSchema, skillTypeSectionSchema, learningPathSectionSchema, resourceLinkSectionSchema])
 
 const catalogPageSchema = z.object({
   title: localizedCopySchema,
@@ -230,6 +256,7 @@ if (!result.success) {
 export type CatalogSection = z.infer<typeof catalogSectionSchema>
 export type CatalogPage = z.infer<typeof catalogPageSchema>
 export type CatalogProjectItem = z.infer<typeof catalogProjectItemSchema>
+export type SkillFlow = z.infer<typeof skillFlowSchema>
 export type LearningPathSection = z.infer<typeof learningPathSectionSchema>
 export type ResourceLinkSection = z.infer<typeof resourceLinkSectionSchema>
 export type ResourceLinkItem = z.infer<typeof resourceLinkItemSchema>

@@ -588,6 +588,8 @@ main { position: relative; z-index: 1; }
 .skill-project__repository:hover { padding-right: 6px; padding-left: 6px; color: var(--accent); }
 .skill-project__repository:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .skill-project__repository .icon { flex: 0 0 auto; }
+.skill-demo { align-items: start; }
+.skill-demo__media { min-width: 0; }
 .skill-gallery__stage { position: relative; }
 .skill-gallery__toolbar { position: absolute; top: 50%; right: 0; z-index: 30; display: flex; transform: translateY(-50%); }
 .skill-gallery__shuffle { display: inline-grid; place-items: center; flex: 0 0 auto; width: 42px; height: 42px; padding: 0; border: 1px solid color-mix(in oklab, var(--ink) 28%, transparent); border-radius: 50%; color: var(--ink); background: color-mix(in oklab, var(--paper) 92%, transparent); cursor: pointer; font: inherit; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms var(--ease-out); }

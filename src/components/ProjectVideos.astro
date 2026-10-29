@@ -10,24 +10,27 @@ interface Props {
   id: string
   videos: NonNullable<Extract<CatalogSection, { presentation: 'projects' }>['videos']>
   locale?: Locale
-  layout?: 'grid' | 'compact' | 'filmstrip' | 'featured'
+  // `single` shows one player without its caption, for sections that title the video themselves.
+  layout?: 'grid' | 'compact' | 'filmstrip' | 'featured' | 'single' | 'wide'
 }
 
 const { id, videos, locale = 'zh', layout = 'grid' } = Astro.props
 const isCompact = layout === 'compact' || layout === 'filmstrip'
-const posters = import.meta.glob<ImageMetadata>('/public/uploads/projects/**/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' })
+// Multi-row lists show their first row and expand on demand.
+const isCollapsible = isCompact || layout === 'grid'
+const posters = import.meta.glob<ImageMetadata>('/public/uploads/{projects,skills}/**/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' })
 const preparedVideos = await Promise.all(videos.map(async (video) => {
   const source = posters[`/public${video.poster}`]
   if (!source) throw new Error(`Missing video poster: ${video.poster}`)
   // Keep lightweight previews, with a larger poster for the lead personal film.
-  const previewWidth = layout === 'filmstrip' ? Math.ceil(560 * video.width / video.height) : isCompact ? 480 : 1200
+  const previewWidth = layout === 'filmstrip' ? Math.ceil(560 * video.width / video.height) : isCompact ? 480 : layout === 'wide' ? 1920 : 1200
   const width = Math.min(source.width, previewWidth)
   const poster = await getImage({ src: source, width, format: 'webp', quality: 80 })
   return { ...video, poster: poster.src }
 }))
 ---
 
-<div class="project-videos__stage" data-video-collection={isCompact ? '' : undefined}>
+<div class="project-videos__stage" data-video-collection={isCollapsible ? '' : undefined}>
 <div id={id} class:list={['project-videos', { 'project-card-grid': layout === 'grid', 'project-videos--compact': isCompact, 'project-videos--featured': layout === 'featured' }]}>
   {preparedVideos.map((video) => (
     <article class:list={['project-video', { 'project-video--filmstrip': layout === 'filmstrip', 'project-video--wide': video.width >= video.height }]} style={`--video-ratio: ${video.width / video.height}`}>
@@ -45,19 +48,19 @@ const preparedVideos = await Promise.all(videos.map(async (video) => {
         <button type="button" data-video-retry><LocalizedText zh="重新加载" en="Retry" /></button>
       </div>
       </div>
-      <div class:list={['project-video__copy', { 'project-video__copy--compact': isCompact }]}>
+      {layout !== 'single' && <div class:list={['project-video__copy', { 'project-video__copy--compact': isCompact }]}>
         {video.category && <p class="project-video__category"><LocalizedText {...video.category} /></p>}
-        {layout === 'featured' ? <h2><LocalizedText {...video.title} /></h2> : layout === 'filmstrip' ? <h4><LocalizedText {...video.title} /></h4> : <h3><LocalizedText {...video.title} /></h3>}
+        {layout === 'featured' ? <h2><LocalizedText {...video.title} /></h2> : layout === 'filmstrip' || layout === 'wide' ? <h4><LocalizedText {...video.title} /></h4> : <h3><LocalizedText {...video.title} /></h3>}
         {video.description && <p class="project-video__description"><LocalizedText {...video.description} /></p>}
         {video.sourceUrl && <a class="project-video__source" href={video.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={locale === 'zh' ? '查看 X 原帖' : 'View original post on X'} data-aria-zh="查看 X 原帖" data-aria-en="View original post on X">
           X
         </a>}
-      </div>
+      </div>}
     </article>
   ))}
 </div>
 
-{isCompact && <button class="project-videos__more" type="button" data-video-more hidden aria-expanded="false" aria-controls={id}>
+{isCollapsible && <button class="project-videos__more" type="button" data-video-more hidden aria-expanded="false" aria-controls={id}>
   <span class="project-videos__expand"><LocalizedText zh="展开更多" en="Show more" /></span>
   <span class="project-videos__collapse"><LocalizedText zh="收起" en="Show less" /></span>
   <Icon name="nav-chevron" role="control" />

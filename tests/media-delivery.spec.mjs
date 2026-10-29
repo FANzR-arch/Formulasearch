@@ -163,12 +163,12 @@ for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 844 })
     await page.goto('/projects')
     const section = page.locator('#ai-imagery')
-    await expect(section.locator('.project-video-group')).toHaveCount(4)
+    await expect(section.locator('.project-video-group')).toHaveCount(5)
     await expect(section.locator('#selected-films')).toHaveCount(0)
     await expect(section.locator('#story-ads > h3')).toHaveText('商业剧情广告', { useInnerText: true })
     await expect(page.locator('#personal-films h2')).toHaveText('初觉', { useInnerText: true })
     await expect(page.locator('#personal-films source')).toHaveAttribute('src', /first-awareness.mp4$/)
-    for (const [id, count] of [['story-ads', 5], ['brand-concept', 4], ['product-ads', 3], ['animated-shorts', 5]]) {
+    for (const [id, count] of [['brand-film', 1], ['story-ads', 5], ['brand-concept', 4], ['product-ads', 3], ['animated-shorts', 5]]) {
       const group = section.locator(`#${id}`)
       const more = group.locator('[data-video-more]')
       if (await more.isVisible()) await more.click()
@@ -185,7 +185,9 @@ for (const width of [1280, 390]) {
         await player.locator('[data-video-start]').click()
         await expect.poll(() => video.evaluate(el => el.currentTime)).toBeGreaterThan(0)
         await expect(video).toHaveJSProperty('error', null)
-        await video.evaluate(el => el.pause())
+        // Detach each checked video so its buffering stops holding one of the
+        // HTTP/1.1 preview server's six per-host connections.
+        await video.evaluate(el => { el.pause(); el.querySelector('source').remove(); el.load() })
       }
     }
     await expect(section.locator('.project-video__source[href="https://x.com/luciusknockin/status/2098078092191465902"]')).toHaveCount(1)

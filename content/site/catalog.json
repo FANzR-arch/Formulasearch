@@ -24,8 +24,88 @@
       "presentation": "projects"
     },
     {
-      "id": "ai-imagery",
+      "id": "explainers",
       "label": "01",
+      "title": {
+        "zh": "知识解说视频",
+        "en": "Explainer Videos"
+      },
+      "description": {
+        "zh": "把 AI 新闻、行业数据和科学概念讲成两三分钟的横屏短片，配音、代码动画、生成画面和字幕一起完成。",
+        "en": "Two-to-three-minute explainers on AI news, industry data, and science, combining voiceover, code animation, generated imagery, and captions."
+      },
+      "presentation": "projects",
+      "items": [],
+      "videos": [
+        {
+          "src": "/uploads/projects/explainers/recursive-self-improvement.mp4",
+          "poster": "/uploads/projects/explainers/recursive-self-improvement.jpg",
+          "title": {
+            "zh": "AI 造 AI，还差几步？",
+            "en": "How Close Is AI to Building AI?"
+          },
+          "category": {
+            "zh": "AI 科普",
+            "en": "AI Explainer"
+          },
+          "description": {
+            "zh": "自我改进分四步：提想法、做实验、改自己、再来一圈。逐步看 AI 各做到了哪一步，以及环中间为什么还站着人。",
+            "en": "Self-improvement takes four steps: propose, experiment, modify, repeat. It shows how far AI has reached on each step and why people still sit inside the loop."
+          }
+        },
+        {
+          "src": "/uploads/projects/explainers/poincare-recurrence.mp4",
+          "poster": "/uploads/projects/explainers/poincare-recurrence.jpg",
+          "title": {
+            "zh": "庞加莱回归：分别的人，注定会重逢吗？",
+            "en": "Poincaré Recurrence: Will Parted People Meet Again?"
+          },
+          "category": {
+            "zh": "科普动态漫画",
+            "en": "Science Motion Comic"
+          },
+          "description": {
+            "zh": "用一场站台上的告别讲庞加莱回归定理：封闭系统里的状态迟早会回来，只是要等 10^(10²⁸) 年。",
+            "en": "A farewell on a train platform explains Poincaré recurrence: in a closed system every state eventually returns, after roughly 10^(10²⁸) years."
+          }
+        },
+        {
+          "src": "/uploads/projects/explainers/memory-prices.mp4",
+          "poster": "/uploads/projects/explainers/memory-prices.jpg",
+          "title": {
+            "zh": "内存涨价 7 倍，钱被谁赚走了？",
+            "en": "Memory Prices Rose 7×. Who Made the Money?"
+          },
+          "category": {
+            "zh": "数据讲解",
+            "en": "Data Explainer"
+          },
+          "description": {
+            "zh": "一对内存条从 499 元涨到 3500 元以上。顺着价格往上找，找到三星、SK 海力士和美光。",
+            "en": "A pair of RAM sticks went from ¥499 to over ¥3,500. Following the price upstream leads to Samsung, SK hynix, and Micron."
+          }
+        },
+        {
+          "src": "/uploads/projects/explainers/kimi-k3-1-pro.mp4",
+          "poster": "/uploads/projects/explainers/kimi-k3-1-pro.jpg",
+          "title": {
+            "zh": "Kimi K3.1 Pro：追平 Claude 最强模型的国产 AI",
+            "en": "Kimi K3.1 Pro: A Chinese Model Catching Up with Claude Opus"
+          },
+          "category": {
+            "zh": "AI 新闻",
+            "en": "AI News"
+          },
+          "description": {
+            "zh": "3 分钟讲清它强在哪、弱在哪、怎么用、多少钱，分数均为官方公布。",
+            "en": "Three minutes on its strengths, weaknesses, usage, and pricing, based on officially published scores."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-imagery",
+      "label": "02",
       "title": {
         "zh": "AI 商业与叙事影像",
         "en": "AI Commercial & Narrative Films"
@@ -239,6 +319,26 @@
       ],
       "videoGroups": [
         {
+          "id": "brand-film",
+          "title": {
+            "zh": "品牌电影",
+            "en": "Brand Film"
+          },
+          "layout": "wide",
+          "videos": [
+            {
+              "src": "/uploads/projects/ai-films/knock-knock.mp4",
+              "poster": "/uploads/projects/ai-films/knock-knock.jpg",
+              "title": {
+                "zh": "有人在吗 · Knock, Knock.",
+                "en": "Knock, Knock."
+              },
+              "width": 1920,
+              "height": 822
+            }
+          ]
+        },
+        {
           "id": "story-ads",
           "title": {
             "zh": "商业剧情广告",
@@ -450,7 +550,7 @@
     },
     {
       "id": "digital-humans",
-      "label": "02",
+      "label": "03",
       "title": {
         "zh": "数字人内容",
         "en": "Digital Human Content"
@@ -743,7 +843,7 @@
     },
     {
       "id": "code-video",
-      "label": "03",
+      "label": "04",
       "title": {
         "zh": "程序化动效视频",
         "en": "Motion Graphics"
@@ -793,7 +893,7 @@
     },
     {
       "id": "tools",
-      "label": "04",
+      "label": "05",
       "title": {
         "zh": "独立开发",
         "en": "Independent Development"
@@ -1626,7 +1726,7 @@
     },
     {
       "id": "web-design",
-      "label": "05",
+      "label": "06",
       "title": {
         "zh": "网站前端设计",
         "en": "Website & Frontend Design"
@@ -1640,7 +1740,7 @@
     },
     {
       "id": "seo-geo",
-      "label": "06",
+      "label": "07",
       "title": {
         "zh": "SEO & GEO 优化",
         "en": "SEO & GEO Optimization"
@@ -1778,7 +1878,7 @@
     },
     {
       "id": "ai-subscriptions",
-      "label": "07",
+      "label": "08",
       "title": {
         "zh": "账号 / AI 订阅服务",
         "en": "Accounts & AI Subscriptions"
@@ -1792,7 +1892,7 @@
     },
     {
       "id": "consulting-training",
-      "label": "08",
+      "label": "09",
       "title": {
         "zh": "AI 咨询与培训",
         "en": "AI Consulting & Training"
@@ -1807,8 +1907,104 @@
   ],
   "skills": [
     {
-      "id": "design-skills",
+      "id": "phil-skills",
       "label": "01",
+      "title": {
+        "zh": "Phil Skills",
+        "en": "Phil Skills"
+      },
+      "tag": {
+        "zh": "品牌营销内容工作流",
+        "en": "Brand marketing workflow"
+      },
+      "description": {
+        "zh": "一套做品牌营销内容的 AI Skill，从读懂客户资料一路做到投放复盘。19 个 Skill，Claude Code 和 Codex 都能用；所有内容照同一份品牌档案做，花钱、出图、写文件前都会先停下来等你确认。",
+        "en": "AI skills for brand marketing content, from reading client materials to reviewing ad results. Nineteen skills for Claude Code and Codex; everything follows one brand profile, and the agent stops for your approval before spending money, generating images, or writing files."
+      },
+      "video": {
+        "src": "/uploads/skills/phil-skills/demo.mp4",
+        "poster": "/uploads/skills/phil-skills/demo.jpg",
+        "title": {
+          "zh": "Phil Skills 演示",
+          "en": "Phil Skills demo"
+        }
+      },
+      "flow": {
+        "entry": "phil",
+        "stages": [
+          {
+            "title": {
+              "zh": "理解",
+              "en": "Understand"
+            },
+            "hint": {
+              "zh": "品牌档案",
+              "en": "Brand profile"
+            }
+          },
+          {
+            "title": {
+              "zh": "方案",
+              "en": "Plan"
+            },
+            "hint": {
+              "zh": "讲哪一句",
+              "en": "One message"
+            }
+          },
+          {
+            "title": {
+              "zh": "内容",
+              "en": "Create"
+            },
+            "hint": {
+              "zh": "图文 · 视频",
+              "en": "Posts · video"
+            }
+          },
+          {
+            "title": {
+              "zh": "发布",
+              "en": "Publish"
+            },
+            "hint": {
+              "zh": "全平台",
+              "en": "Every platform"
+            }
+          },
+          {
+            "title": {
+              "zh": "投放",
+              "en": "Advertise"
+            },
+            "hint": {
+              "zh": "一轮比一处",
+              "en": "One test a round"
+            }
+          },
+          {
+            "title": {
+              "zh": "复盘",
+              "en": "Review"
+            },
+            "hint": {
+              "zh": "判输赢",
+              "en": "Win or lose"
+            }
+          }
+        ],
+        "loopFrom": 6,
+        "loopTo": 2,
+        "loop": {
+          "zh": "复盘结论回到方案，开始下一轮",
+          "en": "Results feed the next round"
+        }
+      },
+      "presentation": "skill-demo"
+    },
+    {
+      "id": "design-skills",
+      "label": "02",
       "title": {
         "zh": "Phil Design Skills",
         "en": "Phil Design Skills"
@@ -2116,7 +2312,7 @@
     },
     {
       "id": "numerologist-skills",
-      "label": "02",
+      "label": "03",
       "title": {
         "zh": "Numerologist Skills",
         "en": "Numerologist Skills"
@@ -2142,7 +2338,7 @@
     },
     {
       "id": "agent-workflows",
-      "label": "03",
+      "label": "04",
       "title": {
         "zh": "其他Skill",
         "en": "Other Skills"
@@ -2638,8 +2834,8 @@
         "en": "Skills"
       },
       "description": {
-        "zh": "Phil 的设计 Skills：给 AI Agent 使用的视觉风格编译器与工作流，包括 19 套主题风格的 Phil Design Skills 和 Numerologist Skills，可直接安装复用。",
-        "en": "Phil's design Skills: visual style compilers and workflows for AI agents, including the 19-theme Phil Design Skills and Numerologist Skills, ready to install and reuse."
+        "zh": "Phil 的 Skills：给 AI Agent 使用的营销内容工作流、视觉风格编译器与工具，包括从品牌理解做到投放复盘的 Phil Skills、19 套主题风格的 Phil Design Skills 和 Numerologist Skills。",
+        "en": "Phil's Skills: marketing workflows, visual style compilers, and tools for AI agents, including Phil Skills from brand research to ad review, the 19-theme Phil Design Skills, and Numerologist Skills."
       },
       "kicker": {
         "zh": "拿走、改造、变成自己的",

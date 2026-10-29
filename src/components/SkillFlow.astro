@@ -1,0 +1,53 @@
+---
+import Icon from './icon-system/Icon.astro'
+import LocalizedText from './LocalizedText.astro'
+import type { SkillFlow } from '../data/catalog'
+import type { Locale } from '../lib/i18n'
+
+interface Props {
+  flow: SkillFlow
+  title: { zh: string; en: string }
+  locale?: Locale
+}
+
+const { flow, title, locale = 'zh' } = Astro.props
+const label = { zh: `${title.zh} 工作流程图`, en: `${title.en} workflow` }
+// The entry command takes the first grid track, so stage n sits in track n + 1.
+const loopColumns = `${flow.loopTo + 1} / ${flow.loopFrom + 2}`
+const loopSpan = flow.loopFrom - flow.loopTo + 1
+---
+
+<figure class="skill-flow" style={`--flow-tracks: ${flow.stages.length + 1}`} aria-label={label[locale]} data-aria-zh={label.zh} data-aria-en={label.en}>
+  <ol class="skill-flow__steps">
+    <li class="skill-flow__entry"><code>/{flow.entry}</code></li>
+    {flow.stages.map((stage) => (
+      <li class="skill-flow__step">
+        <span class="skill-flow__arrow"><Icon name="skills-flow-next" role="meta" /></span>
+        <strong><LocalizedText {...stage.title} /></strong>
+        <span class="skill-flow__hint"><LocalizedText {...stage.hint} /></span>
+      </li>
+    ))}
+  </ol>
+  <figcaption class="skill-flow__loop" style={`grid-column: ${loopColumns}; --loop-span: ${loopSpan}`}>
+    <span><Icon name="skills-flow-loop" role="meta" /><LocalizedText {...flow.loop} /></span>
+  </figcaption>
+</figure>
+
+<style>
+  .skill-flow { --flow-gap: clamp(22px, 2.4vw, 36px); grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--flow-tracks), minmax(0, 1fr)); column-gap: var(--flow-gap); margin: 0; padding: clamp(24px, 3vw, 36px) 0 14px; border-top: 1px solid var(--hairline); }
+  .skill-flow__steps { display: contents; margin: 0; padding: 0; list-style: none; }
+  .skill-flow__steps > li { position: relative; display: grid; align-content: center; gap: 4px; min-width: 0; min-height: 64px; padding: 10px 14px; border: 1px solid var(--hairline); background: var(--paper); }
+  .skill-flow__steps > .skill-flow__entry { justify-items: start; border-color: var(--ink); border-radius: 999px; }
+  .skill-flow__entry code { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--ink); }
+  .skill-flow__step strong { font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+  .skill-flow__hint { color: var(--muted); font-size: var(--text-2xs); line-height: 1.4; }
+  .skill-flow__arrow { position: absolute; top: 50%; left: calc(var(--flow-gap) / -2); display: flex; color: var(--muted); transform: translate(-50%, -50%); }
+  /* The return line hangs below the steps it links, open at the top. */
+  .skill-flow__loop { position: relative; height: 22px; margin: 0 calc((100% - (var(--loop-span) - 1) * var(--flow-gap)) / var(--loop-span) / 2); border: 1px dashed var(--muted); border-top: 0; }
+  .skill-flow__loop > span { position: absolute; left: 50%; bottom: 0; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--paper); color: var(--muted); font-size: var(--text-2xs); white-space: nowrap; transform: translate(-50%, 50%); }
+  /* Phones keep the single row and let it scroll sideways inside the figure. */
+  @media (max-width: 820px) {
+    .skill-flow { --flow-gap: 26px; grid-template-columns: repeat(var(--flow-tracks), 104px); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .skill-flow::-webkit-scrollbar { display: none; }
+  }
+</style>

@@ -63,6 +63,17 @@
           }
         },
         {
+          "href": "/projects#explainers",
+          "label": {
+            "zh": "知识解说视频",
+            "en": "Explainer Videos"
+          },
+          "note": {
+            "zh": "把 AI 新闻、行业数据和科学概念讲成两三分钟的横屏短片，配音、代码动画、生成画面和字幕一起完成。",
+            "en": "Two-to-three-minute explainers on AI news, industry data, and science, combining voiceover, code animation, generated imagery, and captions."
+          }
+        },
+        {
           "href": "/projects#ai-imagery",
           "label": {
             "zh": "AI 商业与叙事影像",
@@ -160,6 +171,17 @@
         "en": "Skills"
       },
       "menu": [
+        {
+          "href": "/skills#phil-skills",
+          "label": {
+            "zh": "Phil Skills",
+            "en": "Phil Skills"
+          },
+          "note": {
+            "zh": "从品牌理解到投放复盘的营销内容工作流",
+            "en": "Marketing content from brand research to ad review"
+          }
+        },
         {
           "href": "/skills#design-skills",
           "label": {

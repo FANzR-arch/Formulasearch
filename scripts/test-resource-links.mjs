@@ -11,7 +11,7 @@ import {
 
 const projectRoot = path.resolve(import.meta.dirname, '..')
 const copy = (zh, en = zh) => ({ zh, en })
-const presentations = ['skill-gallery', 'skill-type', 'skill-project', 'list']
+const presentations = ['skill-gallery', 'skill-type', 'skill-project', 'skill-demo', 'list']
 const skills = presentations.map((presentation) => ({ id: `fixture-${presentation}`, presentation }))
 const projects = [{ id: 'fixture-project' }, { id: 'fixture-course' }]
 const posts = [{ slug: 'published-post', draft: false }, { slug: 'draft-post', draft: true }]
@@ -149,4 +149,4 @@ if (actualSkillItem) {
 assert.deepEqual(catalog.resources, originalResources, 'validation fixtures must not change live resources')
 assertions++
 
-console.log(`Resource links tests passed: ${assertions} assertions; live catalog references, invalid IDs, draft posts, unique items, visibility, and all four Skill presentations.`)
+console.log(`Resource links tests passed: ${assertions} assertions; live catalog references, invalid IDs, draft posts, unique items, visibility, and all five Skill presentations.`)
