@@ -38,6 +38,12 @@ const gallerySizes = '(max-width: 792px) calc(100vw - 32px), 760px'
           <Icon name="catalog-external" role="meta" />
         </a>
       )}
+      {project.repositoryUrl && (
+        <a class="project-detail__try" href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">
+          <LocalizedText zh="查看 GitHub 仓库" en="View on GitHub" />
+          <Icon name="catalog-external" role="meta" />
+        </a>
+      )}
     </div>
     <ul class="project-detail__keywords" aria-label={locale === 'en' ? 'Project keywords' : '项目关键词'} data-aria-zh="项目关键词" data-aria-en="Project keywords">
       {detail.keywords.map((keyword) => <li><LocalizedText {...keyword} /></li>)}
@@ -98,6 +104,19 @@ const gallerySizes = '(max-width: 792px) calc(100vw - 32px), 760px'
         </div>
         <a href={project.externalUrl} target="_blank" rel="noopener noreferrer">
           <LocalizedText zh="体验 Web 版本" en="Try web version" />
+          <Icon name="project-cta" role="control" />
+        </a>
+      </section>
+    )}
+
+    {project.repositoryUrl && (
+      <section class="project-detail__cta" data-site-reveal>
+        <div>
+          <h2><LocalizedText zh="开源仓库" en="Source code" /></h2>
+          <p><LocalizedText zh="代码、一键部署和安装说明都在 GitHub 仓库里。" en="The code, one-click deploy, and setup guide are in the GitHub repository." /></p>
+        </div>
+        <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">
+          <LocalizedText zh="查看 GitHub 仓库" en="View on GitHub" />
           <Icon name="project-cta" role="control" />
         </a>
       </section>

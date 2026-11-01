@@ -269,17 +269,21 @@ test('project motion videos load on demand, play, and link to their original pos
   })
   await page.goto('/projects')
   const cards = page.locator('#code-video .project-video')
-  await expect(cards).toHaveCount(2)
+  await expect(cards).toHaveCount(3)
   await expect(page.locator('#code-video h2')).toContainText('程序化动效视频')
   expect(videoRequests).toHaveLength(0)
+  // The EchoMe launch film has no X post yet.
   const originalPosts = [
+    null,
     'https://x.com/Formulasearch/status/2098377897790861459',
     'https://x.com/luciusknockin/status/2096650450087092621?s=20',
   ]
+  await page.locator('[data-video-more][aria-controls="code-video-videos"]').click()
   for (const [index, sourceUrl] of originalPosts.entries()) {
     const card = cards.nth(index)
     const video = card.locator('video')
-    await expect(card.locator('.project-video__source')).toHaveAttribute('href', sourceUrl)
+    if (sourceUrl) await expect(card.locator('.project-video__source')).toHaveAttribute('href', sourceUrl)
+    else await expect(card.locator('.project-video__source')).toHaveCount(0)
     await expect(video).toHaveAttribute('preload', 'none')
     await card.locator('[data-video-start]').click()
     await expect.poll(() => video.evaluate(el => el.currentTime)).toBeGreaterThan(0)

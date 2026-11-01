@@ -856,6 +856,22 @@
       "items": [],
       "videos": [
         {
+          "src": "/uploads/projects/code-motion/echome-launch.mp4",
+          "poster": "/uploads/projects/code-motion/echome-launch-poster.jpg",
+          "title": {
+            "zh": "EchoMe 发布片",
+            "en": "EchoMe Launch Film"
+          },
+          "category": {
+            "zh": "产品演示类视频",
+            "en": "Product Demo"
+          },
+          "description": {
+            "zh": "用 Remotion 代码动画讲清 EchoMe 的用法：按公开资料作答、资料之外不编造、拦截提示词注入、经 Grok Bot 转给本人回复，最后是三步接入。",
+            "en": "Remotion code animation walks through EchoMe: answers from published material, no made-up facts, prompt-injection blocking, owner replies through Grok Bot, and three-step setup."
+          }
+        },
+        {
           "src": "/uploads/projects/code-motion/grok-tutorial.mp4",
           "poster": "/uploads/projects/code-motion/grok-tutorial-poster.jpg",
           "title": {
@@ -904,6 +920,165 @@
       },
       "presentation": "projects",
       "items": [
+        {
+          "id": "echome",
+          "zh": "EchoMe",
+          "en": "EchoMe",
+          "cover": {
+            "light": "/uploads/projects/echome/cover.jpg",
+            "dark": "/uploads/projects/echome/cover.jpg"
+          },
+          "coverAlt": {
+            "zh": "EchoMe 字标与「为你的网站增加一个 AI 助手」",
+            "en": "EchoMe wordmark with the line \"An AI assistant for your website\""
+          },
+          "description": {
+            "zh": "给个人网站加一个 AI 助手：访客问关于你的事，它只按你公开写过的资料回答，一行代码嵌进网站。",
+            "en": "An AI assistant for a personal website. It answers visitors only from what you have published and embeds with one line of code."
+          },
+          "year": "2026",
+          "role": {
+            "zh": "独立开发 / 开源",
+            "en": "Solo builder / Open source"
+          },
+          "repositoryUrl": "https://github.com/FANzR-arch/EchoMe",
+          "detail": {
+            "problemLine": {
+              "zh": "访客想了解你时你不一定在线，普通聊天机器人又容易替你编出没说过的话。",
+              "en": "Visitors have questions when you are offline, and a generic chatbot readily invents things you never said."
+            },
+            "keywords": [
+              {
+                "zh": "开源 · MIT",
+                "en": "Open source · MIT"
+              },
+              {
+                "zh": "一行嵌入",
+                "en": "One-line embed"
+              },
+              {
+                "zh": "防提示词注入",
+                "en": "Prompt-injection defense"
+              },
+              {
+                "zh": "Grok Bot 联动",
+                "en": "Grok Bot handoff"
+              }
+            ],
+            "gallery": [
+              {
+                "src": "/uploads/projects/echome/cover.jpg",
+                "alt": {
+                  "zh": "EchoMe 发布封面",
+                  "en": "EchoMe launch cover"
+                }
+              },
+              {
+                "src": "/uploads/projects/echome/01.jpg",
+                "alt": {
+                  "zh": "聊天面板只依据公开资料作答",
+                  "en": "The chat panel answers from published material only"
+                }
+              },
+              {
+                "src": "/uploads/projects/echome/02.jpg",
+                "alt": {
+                  "zh": "资料里没有的事，回答无法确认",
+                  "en": "Questions outside the material get an honest \"cannot confirm\""
+                }
+              },
+              {
+                "src": "/uploads/projects/echome/03.jpg",
+                "alt": {
+                  "zh": "服务端拦截提示词注入和伪造的历史消息",
+                  "en": "The server blocks prompt injection and forged history"
+                }
+              },
+              {
+                "src": "/uploads/projects/echome/04.jpg",
+                "alt": {
+                  "zh": "合作咨询推送到手机，本人回复后访客端显示「本人回复」",
+                  "en": "A collaboration request reaches the phone, and the owner's reply appears in the chat"
+                }
+              },
+              {
+                "src": "/uploads/projects/echome/05.jpg",
+                "alt": {
+                  "zh": "把安装交给 Claude Code、Codex 等 AI 助手",
+                  "en": "Handing the installation to an AI agent such as Claude Code or Codex"
+                }
+              }
+            ],
+            "context": {
+              "zh": "个人网站上的作品、文章和联系方式，访客未必会一页页翻。EchoMe 让访客直接提问，回答只依据主人公开过的资料；资料之外的事明确说无法确认，需要本人处理的咨询再转到主人手机上。",
+              "en": "Visitors rarely read a personal site page by page. EchoMe lets them ask directly and answers only from what the owner has published. Anything outside that material is reported as unconfirmed, and requests that need the owner are forwarded to their phone."
+            },
+            "problems": [
+              {
+                "zh": "访客的问题散在各个页面，主人不在线时没人回答。",
+                "en": "Answers are spread across pages, and nobody replies while the owner is offline."
+              },
+              {
+                "zh": "模型会补全没写过的事实、报价或合作承诺。",
+                "en": "Models fill in facts, prices, or commitments the owner never wrote."
+              },
+              {
+                "zh": "公开聊天框会被拿来做提示词注入和伪造对话。",
+                "en": "A public chat box invites prompt injection and forged conversations."
+              }
+            ],
+            "goal": {
+              "zh": "让任何有个人网站的人，三步装上一个只说真话、能把要紧咨询转给本人的 AI 助手。",
+              "en": "Let anyone with a personal site install, in three steps, an assistant that sticks to the record and forwards important requests to its owner."
+            },
+            "solution": {
+              "zh": "资料放在 knowledge/ 和 owner.config.json，每次回答带上核心资料，详细资料由模型按目录读取；安全规则写在服务端代码里而不只靠提示词；合作咨询经 webhook 推送给 Grok Bot，主人回一句，访客端显示「本人回复」。",
+              "en": "Material lives in knowledge/ and owner.config.json. Core entries go with every answer, and the model reads detailed entries from a catalog. Security rules are enforced in server code, not only in the prompt. Collaboration requests go to Grok Bot through a webhook, and the owner's one-line reply appears in the chat as an owner reply."
+            },
+            "design": [
+              {
+                "zh": "一行 <script> 嵌入，右下角出现按钮，手机上全屏。",
+                "en": "A single <script> tag adds a corner button that opens full screen on phones."
+              },
+              {
+                "zh": "Vercel 一键部署，填接口地址、模型名和密钥三项即可上线。",
+                "en": "One-click Vercel deploy that needs only an API base URL, model name, and key."
+              },
+              {
+                "zh": "也可以把安装交给 Claude Code、Codex 等 AI 助手，按 AGENT-SETUP.md 一步步完成。",
+                "en": "Installation can also be handed to an AI agent such as Claude Code or Codex, following AGENT-SETUP.md."
+              },
+              {
+                "zh": "本机私人工作台：待处理、对话审核、纠正回答、管理资料，发布后才上线。",
+                "en": "A local private workbench for triage, conversation review, answer corrections, and material, with changes going live only when published."
+              }
+            ],
+            "workflow": {
+              "zh": "React 与 Vite 构建聊天页和嵌入脚本，Node 服务端对接任何兼容 OpenAI 接口的模型；助手回复用 HMAC 签名防伪造历史；可选 Supabase 保存线上对话和每日额度，默认全站每天最多 30 次对话。",
+              "en": "React and Vite build the chat page and embed script, and a Node server talks to any OpenAI-compatible model. Assistant replies are HMAC-signed so forged history is rejected. Optional Supabase stores online conversations and the daily quota, which defaults to 30 conversations a day."
+            },
+            "strengths": [
+              {
+                "zh": "回答只来自主人公开过的资料，资料不足就如实说明。",
+                "en": "Answers come only from published material, and gaps are stated plainly."
+              },
+              {
+                "zh": "注入和伪造历史在服务端代码里拦截，不依赖模型自觉。",
+                "en": "Injection and forged history are stopped in server code rather than left to the model."
+              }
+            ],
+            "limitations": [
+              {
+                "zh": "回答质量取决于主人写进 knowledge/ 的资料，资料要自己维护。",
+                "en": "Answer quality depends on the material the owner keeps in knowledge/."
+              },
+              {
+                "zh": "模型不会自动上网，不回答实时信息。",
+                "en": "The model does not browse the web and cannot answer real-time questions."
+              }
+            ]
+          }
+        },
         {
           "id": "seedo",
           "zh": "种子时间",

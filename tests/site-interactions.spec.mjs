@@ -1044,7 +1044,7 @@ test('courses live in Resources while Lab lives in Projects and cards keep equal
       await expect(page.locator(`main a[href="${prefix}/projects/${id}"]`)).toHaveCount(0)
     }
     const widths = await page.locator('#tools .project-card').evaluateAll((cards) => cards.map((card) => card.getBoundingClientRect().width))
-    expect(widths).toHaveLength(5)
+    expect(widths).toHaveLength(6)
     expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1)
     await page.locator(`#tools a[href="${prefix}/projects/lab"]`).click()
     await expect(page.locator('.project-detail__back')).toHaveAttribute('href', `${prefix}/projects`)

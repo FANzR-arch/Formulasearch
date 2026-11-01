@@ -59,6 +59,8 @@ const catalogProjectItemSchema = localizedCopySchema.extend({
   year: z.string().min(1),
   role: localizedCopySchema,
   externalUrl: z.url().optional(),
+  // Open-source projects without a hosted demo link to their repository instead.
+  repositoryUrl: z.url().optional(),
   showcase: z.array(projectShowcaseItemSchema).min(2).optional(),
   detail: projectDetailSchema,
 }).strict()
