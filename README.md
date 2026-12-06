@@ -78,6 +78,8 @@ npm run test:smoke    # 本地预览下的交互回归
 
 - 博客正文的图片和视频使用本站本地资源，保留可访问的替代文本、尺寸与播放控件。
 - `content/` 是可发布内容的事实来源；`public/uploads/` 存放对应的已发布媒体。
+- 友链每条要有站名和头像；头像用对方站点的官方 favicon 或 apple-touch-icon，不自己编，来源记在 `public/images/partners/SOURCES.md`。
+- 测试里写死了友链条数、视频数和项目卡数，增加内容时要同步改 `tests/` 里对应的数字。
 - 更新内容后，以 `npm run build` 与 `npm run test:smoke` 作为最低验证标准。
 
 建筑列表、建筑详情与摄影缩略图由 Astro 在构建时生成多尺寸 WebP，浏览器按展示宽度选图；摄影灯箱仍打开原图。项目视频封面同样在构建时压缩，视频保留可见后读取元数据、点击播放与原生全屏控件；Skills 封面复用 `ThemeImage`，只请求当前主题的图片。
